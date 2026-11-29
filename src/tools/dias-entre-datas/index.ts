@@ -9,5 +9,5 @@ export default defineTool({
   icon: "calendar",
   keywords: ["dias", "datas", "dias uteis", "dias úteis", "feriados", "prazo", "calendario", "quantos dias", "intervalo", "diferenca entre datas"],
   component: lazy(() => import("./DiasEntreDatas")),
-  isNew: true,
+  isNew: false,
 });
