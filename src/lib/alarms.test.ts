@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addAlarm, cancelOwner, latestDue, parseAlarms, splitDue, type Alarm } from "./alarms";
+import { addAlarm, cancelOwner, cancelPending, latestDue, parseAlarms, splitDue, type Alarm } from "./alarms";
 
 const alarm = (id: string, at: number, owner = "timer", message = "⏰ acabou!"): Alarm => ({ id, at, message, owner });
 
@@ -51,5 +51,12 @@ describe("parseAlarms", () => {
   it("descarta itens inválidos e mantém os válidos", () => {
     const good = alarm("ok", 5);
     expect(parseAlarms([{ id: 1 }, good, null, { id: "x", at: "5", message: "m", owner: "o" }])).toEqual([good]);
+  });
+});
+
+describe("cancelPending", () => {
+  it("cancela só os alarmes futuros do dono e deixa os vencidos para o vigia avisar", () => {
+    const list = [alarm("a", 10, "pomodoro"), alarm("b", 50, "pomodoro"), alarm("c", 60, "timer")];
+    expect(cancelPending(list, "pomodoro", 20).map((x) => x.id)).toEqual(["a", "c"]);
   });
 });

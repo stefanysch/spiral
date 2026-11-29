@@ -13,6 +13,7 @@ import dividirAConta from "./dividir-a-conta";
 import diasEntreDatas from "./dias-entre-datas";
 import cronometro from "./cronometro";
 import timer from "./timer";
+import pomodoro from "./pomodoro";
 /**
  * lugar onde uma ferramenta é registrada.
  * para adicionar uma nova: crie a pasta em src/tools/<slug>/, importe aqui e coloque na lista.
@@ -33,6 +34,7 @@ export const TOOLS: readonly ToolDefinition[] = [
   diasEntreDatas,
   cronometro,
   timer,
+  pomodoro,
 ];
 
 export function findTool(slug: string): ToolDefinition | undefined {

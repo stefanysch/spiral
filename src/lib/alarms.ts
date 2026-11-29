@@ -36,3 +36,8 @@ function isAlarm(x: unknown): x is Alarm {
 export function parseAlarms(raw: unknown): Alarm[] {
   return Array.isArray(raw) ? raw.filter(isAlarm) : [];
 }
+
+/** cancela só os alarmes futuros do dono: os já vencidos ficam para o vigia avisar. */
+export function cancelPending(list: readonly Alarm[], owner: string, now: number): Alarm[] {
+  return list.filter((a) => a.owner !== owner || a.at <= now);
+}

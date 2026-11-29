@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { spiralPath } from "./spiral";
+import { coilPath, spiralPath } from "./spiral";
 
 function firstPoint(d: string): [number, number] {
   const m = /^M(-?[\d.]+) (-?[\d.]+)/.exec(d);
@@ -31,5 +31,12 @@ describe("spiralPath", () => {
   it("um trecho pequeno ainda tem pelo menos dois pontos", () => {
     const d = spiralPath(6, 100, 0.5, 0.5001);
     expect(d.split("L").length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe("coilPath", () => {
+  it("é a espiral de semicírculos da logo, um semicírculo por passo", () => {
+    expect(coilPath(1)).toBe("M1 0 A1 1 0 0 0 -1 0");
+    expect(coilPath(4)).toBe("M1 0 A1 1 0 0 0 -1 0 A2 2 0 0 0 3 0 A3 3 0 0 0 -3 0 A4 4 0 0 0 5 0");
   });
 });

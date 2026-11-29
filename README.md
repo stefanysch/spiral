@@ -61,6 +61,7 @@ a identidade também aparece no movimento:
 | **calculadora de datas** | calcular diferenças entre datas, somar dias e identificar dias da semana | em breve |
 | **cronômetro** | conta o tempo para cima numa espiral que se desenha, com voltas que dá para copiar | pronta |
 | **timer** | contagem regressiva com a espiral se desenrolando; o título da aba pisca quando acaba, em qualquer página | pronta |
+| **pomodoro** | ciclos de foco e pausa em faixas, com a espiral mudando de cor nas pausas e o título da aba avisando as trocas | pronta |
 
 
 ## princípios

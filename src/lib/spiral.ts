@@ -22,3 +22,10 @@ export function spiralPath(turns: number, radius: number, from: number, to: numb
   }
   return parts.join(" ");
 }
+
+/** espiral da logo: um semicírculo por passo, traço e vão do mesmo tamanho (traço 1, vão 1). */
+export function coilPath(halfTurns: number): string {
+  let d = "M1 0";
+  for (let k = 1; k <= halfTurns; k++) d += ` A${k} ${k} 0 0 0 ${k % 2 === 0 ? k + 1 : -k} 0`;
+  return d;
+}

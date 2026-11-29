@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { addAlarm, cancelOwner, parseAlarms, type Alarm } from "@/lib/alarms";
+import { addAlarm, cancelOwner, cancelPending, parseAlarms, type Alarm } from "@/lib/alarms";
 
 const KEY = "spiral:alarmes";
 
@@ -25,5 +25,6 @@ export function useAlarms() {
   return useMemo(() => ({
     schedule: (alarm: Alarm) => saveAlarms(addAlarm(loadAlarms(), alarm)),
     cancel: (owner: string) => saveAlarms(cancelOwner(loadAlarms(), owner)),
+    cancelPending: (owner: string) => saveAlarms(cancelPending(loadAlarms(), owner, Date.now())),
   }), []);
 }
