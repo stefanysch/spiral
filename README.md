@@ -60,6 +60,7 @@ a identidade também aparece no movimento:
 | **contador de caracteres** | contar letras, palavras, linhas e caracteres com e sem espaços | em breve |
 | **calculadora de datas** | calcular diferenças entre datas, somar dias e identificar dias da semana | em breve |
 | **cronômetro** | conta o tempo para cima numa espiral que se desenha, com voltas que dá para copiar | pronta |
+| **timer** | contagem regressiva com a espiral se desenrolando; o título da aba pisca quando acaba, em qualquer página | pronta |
 
 
 ## princípios
