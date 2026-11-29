@@ -62,6 +62,7 @@ a identidade também aparece no movimento:
 | **cronômetro** | conta o tempo para cima numa espiral que se desenha, com voltas que dá para copiar | pronta |
 | **timer** | contagem regressiva com a espiral se desenrolando; o título da aba pisca quando acaba, em qualquer página | pronta |
 | **pomodoro** | ciclos de foco e pausa em faixas, com a espiral mudando de cor nas pausas e o título da aba avisando as trocas | pronta |
+| **gerador de lorem ipsum** | texto de preenchimento em latim (parágrafos, frases ou palavras), com contagem de caracteres e opção de sair com `<p>` | pronta |
 
 
 ## princípios
