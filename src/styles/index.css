@@ -66,8 +66,10 @@
 
   --animate-orbit-spin: orbit-spin 1.15s linear infinite;
   --animate-orbit-draw: orbit-draw 2.3s cubic-bezier(.65, 0, .35, 1) infinite;
+  --animate-spiral-clef: spiral-clef 1.5s ease-in-out both;
 }
 
+@keyframes spiral-clef { 0% { opacity: 0; } 25% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes orbit-spin { to { transform: rotate(360deg); } }
 @keyframes orbit-draw {
   0%   { stroke-dashoffset: 1; }

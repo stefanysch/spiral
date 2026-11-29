@@ -59,6 +59,7 @@ a identidade também aparece no movimento:
 | **seletor de cores** | escolhe uma cor e mostra hex, rgb e hsl | em breve |
 | **contador de caracteres** | contar letras, palavras, linhas e caracteres com e sem espaços | em breve |
 | **calculadora de datas** | calcular diferenças entre datas, somar dias e identificar dias da semana | em breve |
+| **cronômetro** | conta o tempo para cima numa espiral que se desenha, com voltas que dá para copiar | pronta |
 
 
 ## princípios

@@ -9,6 +9,7 @@ export const CATEGORIES = [
   { id: "texto", label: "texto", icon: "code" },
   { id: "documentos", label: "documentos", icon: "id" },
   { id: "calculo", label: "cálculo", icon: "calculator" },
+  { id: "tempo", label: "tempo", icon: "clock" },
   { id: "utilitarios", label: "utilitários", icon: "sliders" },
 ] as const satisfies ReadonlyArray<{ id: string; label: string; icon: IconName }>;
 

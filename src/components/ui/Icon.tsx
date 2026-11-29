@@ -22,6 +22,10 @@ const PATHS = {
   close: "M6 6l12 12M18 6L6 18",
   share: "M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2",
   alert: "M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z",
+  stopwatch: "M19 14a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM12 14l3-3M10 3h4M12 3v4M18.5 6.5l1.2-1.2",
+  hourglass: "M6 3h12M6 21h12M7 3c0 5 3 6.5 5 9-2 2.5-5 4-5 9M17 3c0 5-3 6.5-5 9 2 2.5 5 4 5 9",
+  tomato: "M20 14a8 7 0 1 1-16 0 8 7 0 0 1 16 0ZM12 7V4M12 7c1.5-2 3.5-2.5 5-2M12 7C10.5 5 8.5 4.5 7 5",
+  paragraph: "M13 4v16M17 4v16M13 4H9.5a4 4 0 0 0 0 8H13",
 } as const;
 
 export type IconName = keyof typeof PATHS;
