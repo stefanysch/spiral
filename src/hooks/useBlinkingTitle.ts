@@ -1,74 +1,59 @@
 import { useEffect, useRef } from "react";
+import { computeTitle, type TitleState } from "@/lib/title";
 
-/** os dois hooks dividem o mesmo estado, para o título vivo e o aviso piscando não pisarem um no outro. */
+const state: TitleState = { page: null, live: null, message: null, showMessage: false };
 
-let liveTitle: string | null = null;
-let restoreTitle: string | null = null; // título de antes do vivo
-let blinking = false;
-
-function endLive() {
-  if (liveTitle === null) return;
-  liveTitle = null;
-  if (!blinking && restoreTitle !== null) document.title = restoreTitle;
-  restoreTitle = null;
+function apply() {
+  document.title = computeTitle(state);
 }
 
-/** recebe o título sem o " · spiral", que é acrescentado aqui. undefined devolve o título normal. */
+/** chamado pelo useDocumentTitle: o título da página atual. */
+export function setPageTitle(title: string): void {
+  state.page = title;
+  apply();
+}
+
+/** recebe o título sem o " · spiral", que é acrescentado aqui. undefined volta ao título da página. */
 export function useLiveTitle(title: string | undefined): void {
   useEffect(() => {
-    if (!title) {
-      endLive();
-      return;
-    }
-    if (liveTitle === null && !blinking) restoreTitle = document.title;
-    liveTitle = `${title} · spiral`;
-    if (!blinking) document.title = liveTitle;
+    state.live = title ? `${title} · spiral` : null;
+    apply();
   }, [title]);
 
-  // ao sair da página o título volta ao normal; o aviso continua pelo AlarmWatcher
-  useEffect(() => endLive, []);
+  useEffect(() => () => {
+    state.live = null;
+    apply();
+  }, []);
 }
 
+/** a mensagem alterna a cada 1 s com o título normal; para na primeira interação com a aba visível. */
 export function useBlinkingTitle(message: string | null, onStop?: () => void): void {
   const stopRef = useRef(onStop);
   stopRef.current = onStop;
 
   useEffect(() => {
     if (!message) return;
-    blinking = true;
-    let base = liveTitle ?? document.title;
-    let showMessage = true;
+    state.message = message;
+    state.showMessage = true;
+    apply();
 
-    const tick = () => {
-      if (showMessage) {
-        // o título pode ter mudado (outra página) desde o último ciclo
-        if (document.title !== message) base = liveTitle ?? document.title;
-        document.title = message;
-      } else {
-        document.title = liveTitle ?? base;
-      }
-      showMessage = !showMessage;
-    };
-
+    const id = setInterval(() => {
+      state.showMessage = !state.showMessage;
+      apply();
+    }, 1000);
     const stop = () => {
-      if (document.visibilityState !== "visible") return;
-      cleanup();
-      document.title = liveTitle ?? base;
-      stopRef.current?.();
+      if (document.visibilityState === "visible") stopRef.current?.();
     };
-    const events = ["pointerdown", "keydown"] as const;
-    const cleanup = () => {
-      clearInterval(id);
-      blinking = false;
-      events.forEach((e) => window.removeEventListener(e, stop));
-    };
+    window.addEventListener("pointerdown", stop);
+    window.addEventListener("keydown", stop);
 
-    tick();
-    const id = setInterval(tick, 1000);
-    events.forEach((e) => window.addEventListener(e, stop));
     return () => {
-      cleanup();
-      document.title = liveTitle ?? base;
+      clearInterval(id);
+      window.removeEventListener("pointerdown", stop);
+      window.removeEventListener("keydown", stop);
+      state.message = null;
+      state.showMessage = false;
+      apply();
     };
   }, [message]);
 }

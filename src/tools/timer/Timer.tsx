@@ -8,7 +8,7 @@ import { useLiveTitle } from "@/hooks/useBlinkingTitle";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useNow } from "@/hooks/useNow";
 import { ZERO_CLOCK, formatDuration, isRunning, pauseClock, startClock } from "@/lib/clock";
-import { MAX_MS, PRESETS_MIN, addMinute, parseDuration, remaining, sanitizeTimerState, timerStatus, unwindProgress, type TimerState } from "./logic";
+import { MAX_MS, PRESETS_MIN, extendTimer, parseDuration, pauseAtEnd, remaining, sanitizeTimerState, timerStatus, unwindProgress, type TimerState } from "./logic";
 
 const ERROR_TEXT = "use mm:ss, h:mm:ss ou só os minutos (de 00:01 até 23:59:59).";
 const STATUS_LABEL = { idle: "PRONTO", running: "RODANDO", paused: "PAUSA", done: "ACABOU ♪" } as const;
@@ -38,7 +38,7 @@ export default function Timer() {
 
   // chegou ao zero: para o relógio, senão o intervalo continua rodando à toa
   useEffect(() => {
-    if (status === "done" && isRunning(clock)) save({ clock: pauseClock(clock, Date.now()), durationMs });
+    if (status === "done" && isRunning(clock)) save({ clock: pauseAtEnd(clock, durationMs, Date.now()), durationMs });
   }, [status]);
 
   const toggle = () => {
@@ -61,10 +61,10 @@ export default function Timer() {
   };
 
   const plusMinute = () => {
-    const d = addMinute(durationMs);
-    setText(formatDuration(d));
-    save({ clock, durationMs: d });
-    if (status === "running") scheduleEnd(clock, d);
+    const next = extendTimer({ clock, durationMs }, Date.now());
+    setText(formatDuration(next.durationMs));
+    save(next);
+    if (isRunning(next.clock)) scheduleEnd(next.clock, next.durationMs);
   };
 
   const reset = () => {
@@ -109,7 +109,7 @@ export default function Timer() {
       <div className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
           <div className="sm:w-48">
-            <TextField label="duração" mono inputMode="numeric" value={text} error={error}
+            <TextField label="duração" mono value={text} error={error}
               disabled={status !== "idle"} onChange={(e) => onType(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && toggle()} />
           </div>

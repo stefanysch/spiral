@@ -9,6 +9,11 @@ import { useNow } from "@/hooks/useNow";
 import { ZERO_CLOCK, elapsed, formatDuration, isRunning, pauseClock, startClock } from "@/lib/clock";
 import { addLap, formatLaps, lapExtremes, sanitizeCronState, sulco, windProgress, type CronState } from "./logic";
 
+/** com o foco no menu lateral ou em outro lugar fora da página, as teclas não são do cronômetro */
+function inContent(target: EventTarget | null): boolean {
+  return target === document.body || (target instanceof Element && target.closest("#conteudo") !== null);
+}
+
 function typingTarget(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
 }
@@ -33,7 +38,7 @@ export default function Cronometro() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (typingTarget(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.repeat || !inContent(e.target) || typingTarget(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
       const onButton = e.target instanceof HTMLButtonElement;
       if (e.key === " " && !onButton) {
         e.preventDefault();

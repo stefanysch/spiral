@@ -1,4 +1,4 @@
-import { ZERO_CLOCK, elapsed, isRunning, sanitizeClock, type Clock } from "@/lib/clock";
+import { ZERO_CLOCK, elapsed, isRunning, pauseClock, sanitizeClock, startClock, type Clock } from "@/lib/clock";
 
 /** 23:59:59 */
 export const MAX_MS = 86_399_000;
@@ -51,4 +51,18 @@ export function sanitizeTimerState(raw: unknown): TimerState {
   const { clock, durationMs } = raw as Record<string, unknown>;
   const ok = typeof durationMs === "number" && Number.isFinite(durationMs) && durationMs >= 1000 && durationMs <= MAX_MS;
   return { clock: sanitizeClock(clock), durationMs: ok ? durationMs : DEFAULT_MS };
+}
+
+/** pausa e não deixa o tempo acumulado passar da duração. */
+export function pauseAtEnd(clock: Clock, durationMs: number, now: number): Clock {
+  const paused = pauseClock(clock, now);
+  return { ...paused, accumulated: Math.min(paused.accumulated, durationMs) };
+}
+
+/** "+1 min". se o timer já tinha acabado, ele volta a contar a partir de agora. */
+export function extendTimer(state: TimerState, now: number): TimerState {
+  const durationMs = addMinute(state.durationMs);
+  if (durationMs === state.durationMs) return state;
+  if (timerStatus(state.clock, state.durationMs, now) !== "done") return { clock: state.clock, durationMs };
+  return { clock: startClock(pauseAtEnd(state.clock, state.durationMs, now), now), durationMs };
 }

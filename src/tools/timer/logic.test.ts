@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ZERO_CLOCK, startClock } from "@/lib/clock";
-import { MAX_MS, addMinute, parseDuration, remaining, sanitizeTimerState, timerStatus, unwindProgress } from "./logic";
+import { MAX_MS, addMinute, extendTimer, parseDuration, pauseAtEnd, remaining, sanitizeTimerState, timerStatus, unwindProgress } from "./logic";
 
 describe("parseDuration", () => {
   it("aceita mm:ss, h:mm:ss e um número sozinho como minutos", () => {
@@ -61,5 +61,48 @@ describe("sanitizeTimerState", () => {
   it("mantém um estado válido", () => {
     const state = { clock: { startedAt: 1000, accumulated: 20 }, durationMs: 600_000 };
     expect(sanitizeTimerState(state)).toEqual(state);
+  });
+});
+
+describe("pauseAtEnd", () => {
+  it("pausa normalmente antes do fim", () => {
+    expect(pauseAtEnd({ startedAt: 0, accumulated: 0 }, 600_000, 100_000)).toEqual({ startedAt: null, accumulated: 100_000 });
+  });
+
+  it("depois do fim, não deixa o tempo acumulado passar da duração", () => {
+    expect(pauseAtEnd({ startedAt: 0, accumulated: 0 }, 600_000, 1_300_000)).toEqual({ startedAt: null, accumulated: 600_000 });
+  });
+});
+
+describe("extendTimer (+1 min)", () => {
+  const D = 10_000;
+
+  it("rodando ou pausado, só soma o minuto e não mexe no relógio", () => {
+    const run = { clock: { startedAt: 1000, accumulated: 0 }, durationMs: D };
+    expect(extendTimer(run, 4000)).toEqual({ clock: run.clock, durationMs: 70_000 });
+    const paused = { clock: { startedAt: null, accumulated: 3000 }, durationMs: D };
+    expect(extendTimer(paused, 4000)).toEqual({ clock: paused.clock, durationMs: 70_000 });
+  });
+
+  it("parado no zero não começa a contar", () => {
+    expect(extendTimer({ clock: ZERO_CLOCK, durationMs: D }, 4000)).toEqual({ clock: ZERO_CLOCK, durationMs: 70_000 });
+  });
+
+  it("depois de acabar, acrescenta 1 minuto e volta a contar a partir de agora", () => {
+    const overshoot = { clock: { startedAt: null, accumulated: 700_000 }, durationMs: 600_000 };
+    const next = extendTimer(overshoot, 5000);
+    expect(next).toEqual({ clock: { startedAt: 5000, accumulated: 600_000 }, durationMs: 660_000 });
+    expect(remaining(next.clock, next.durationMs, 5000)).toBe(60_000);
+    expect(timerStatus(next.clock, next.durationMs, 5000)).toBe("running");
+  });
+
+  it("acabou com o relógio ainda rodando: fecha no fim e recomeça", () => {
+    const stillRunning = { clock: { startedAt: 0, accumulated: 0 }, durationMs: D };
+    expect(extendTimer(stillRunning, 50_000)).toEqual({ clock: { startedAt: 50_000, accumulated: D }, durationMs: 70_000 });
+  });
+
+  it("no máximo, não muda nada", () => {
+    const atMax = { clock: { startedAt: 1000, accumulated: 0 }, durationMs: MAX_MS };
+    expect(extendTimer(atMax, 4000)).toEqual(atMax);
   });
 });
