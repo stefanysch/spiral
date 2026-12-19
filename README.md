@@ -73,6 +73,7 @@ a identidade também aparece no movimento:
 - **lógica separada da tela.** as regras ficam em arquivos de typescript puro, com testes, e a tela só mostra o resultado.
 - **copiar em um clique.** todo resultado tem seu botão de copiar, com plano B quando o navegador bloqueia a área de transferência.
 - **claro e escuro.** o tema segue o sistema e lembra sua escolha.
+- **busca rápida.** `Ctrl K` (ou `⌘K` no Mac) abre de qualquer página: digite, escolha com as setas e aperte enter.
 
 
 ## tecnologias
