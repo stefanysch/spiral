@@ -63,12 +63,12 @@ export default function Cronometro() {
         topLeft={running ? "REC ● 33⅓ RPM" : "PAUSA ‖"}
         topRight={`SULCO ${sulco(ms)}`}
         bottomLeft="> ./cronometro">
-        <Spiral direction="wind" turns={10} progress={windProgress(ms)}>
-          <output aria-live="off" className="block font-mono text-4xl tabular-nums sm:text-5xl"
-            style={{ textShadow: "0 0 12px var(--spiral-glow), 0 0 2px #fff" }}>
+        <div className="flex flex-col items-center gap-6 sm:flex-row sm:gap-12">
+          <Spiral direction="wind" turns={10} progress={windProgress(ms)} />
+          <output aria-live="off" className="block font-mono text-3xl tabular-nums text-[#F1EBFF]/75">
             {formatDuration(ms, { centis: true })}
           </output>
-        </Spiral>
+        </div>
       </TerminalScreen>
 
       <div className="flex flex-wrap items-center gap-3">

@@ -98,12 +98,12 @@ export default function Timer() {
         topLeft={`// TIMER ${formatDuration(durationMs)}`}
         topRight={STATUS_LABEL[status]}
         bottomLeft="> ./timer">
-        <Spiral direction="unwind" turns={6} progress={unwindProgress(clock, durationMs, now)} clef={status === "done"}>
-          <output aria-live="off" className="block font-mono text-4xl tabular-nums sm:text-5xl"
-            style={{ textShadow: "0 0 12px var(--spiral-glow), 0 0 2px #fff" }}>
+        <div className="flex flex-col items-center gap-6 sm:flex-row sm:gap-12">
+          <Spiral direction="unwind" turns={6} progress={unwindProgress(clock, durationMs, now)} clef={status === "done"} />
+          <output aria-live="off" className="block font-mono text-3xl tabular-nums text-[#F1EBFF]/75">
             {formatDuration(left, { round: "ceil" })}
           </output>
-        </Spiral>
+        </div>
       </TerminalScreen>
 
       <div className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-4">
