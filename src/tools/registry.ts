@@ -16,6 +16,7 @@ import cronometro from "./cronometro";
 import timer from "./timer";
 import pomodoro from "./pomodoro";
 import geradorDeLoremIpsum from "./gerador-de-lorem-ipsum";
+import geradorDeCartao from "./gerador-de-cartao";
 /**
  * lugar onde uma ferramenta é registrada.
  * para adicionar uma nova: crie a pasta em src/tools/<slug>/, importe aqui e coloque na lista.
@@ -39,6 +40,7 @@ export const TOOLS: readonly ToolDefinition[] = [
   timer,
   pomodoro,
   geradorDeLoremIpsum,
+  geradorDeCartao,
 ];
 
 export function findTool(slug: string): ToolDefinition | undefined {

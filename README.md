@@ -53,6 +53,7 @@ a identidade também aparece no movimento:
 | **calculadora de horas** | soma e subtrai horários (aceita negativos) e guarda o histórico de cada operação | pronta |
 | **gerador de CPF** | gera CPFs válidos, com ou sem máscara | pronta |
 | **gerador de CNPJ** | gera CNPJs numéricos e o novo formato alfanumérico da Receita | pronta |
+| **gerador de cartão de crédito** | números de cartão válidos (Visa, Mastercard, Amex, Elo e Hipercard) com validade e CVV, só para preencher formulários | pronta |
 | **cara ou coroa** | joga uma moeda justa, uma vez ou várias, e mostra o placar | pronta |
 | **morse** | texto para código morse e de volta | em breve |
 | **binário** | texto, decimal para binário e de volta | em breve |

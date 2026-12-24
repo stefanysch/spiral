@@ -27,6 +27,7 @@ const PATHS = {
   tomato: "M20 14a8 7 0 1 1-16 0 8 7 0 0 1 16 0ZM12 7V4M12 7c1.5-2 3.5-2.5 5-2M12 7C10.5 5 8.5 4.5 7 5",
   percent: "M19 5 5 19M6.5 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM17.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
   paragraph: "M13 4v16M17 4v16M13 4H9.5a4 4 0 0 0 0 8H13",
+  card: "M3 6h18v12H3zM3 10h18M7 15h4",
 } as const;
 
 export type IconName = keyof typeof PATHS;
