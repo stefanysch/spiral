@@ -8,6 +8,9 @@ import "@fontsource/dm-sans/700.css";
 import "@/styles/index.css";
 
 import { App } from "@/app/App";
+import { watchChunkErrors } from "@/app/chunkReload";
+
+watchChunkErrors();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

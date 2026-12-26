@@ -4,9 +4,11 @@ import { HomePage } from "@/pages/HomePage";
 import { ToolPage } from "@/pages/ToolPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { CommandPalette } from "./CommandPalette";
+import { RouteError } from "./RouteError";
 
 export const router = createBrowserRouter([
   {
+    errorElement: <RouteError />,
     element: (
       <>
         <AppLayout />
@@ -15,7 +17,7 @@ export const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <HomePage /> },
-      { path: ":slug", element: <ToolPage /> },
+      { path: ":slug", element: <ToolPage />, errorElement: <RouteError /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },
