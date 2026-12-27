@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
+import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
 type FieldShellProps = {
@@ -47,6 +47,24 @@ export function TextField({ label, hint, error, mono = false, action, className,
       {(id, describedBy) => (
         <input id={id} aria-invalid={!!error || undefined} aria-describedby={describedBy}
           className={cn(inputClass(mono, !!error), "min-h-10", className)} {...rest} />
+      )}
+    </FieldShell>
+  );
+}
+
+type SelectFieldProps = Omit<SelectHTMLAttributes<HTMLSelectElement>, "id"> & {
+  label: string; hint?: ReactNode; error?: string;
+};
+
+/** lista de opções, para quando são muitas para o Segmented. */
+export function SelectField({ label, hint, error, className, children, ...rest }: SelectFieldProps) {
+  return (
+    <FieldShell label={label} hint={hint} error={error}>
+      {(id, describedBy) => (
+        <select id={id} aria-invalid={!!error || undefined} aria-describedby={describedBy}
+          className={cn(inputClass(false, !!error), "min-h-10", className)} {...rest}>
+          {children}
+        </select>
       )}
     </FieldShell>
   );

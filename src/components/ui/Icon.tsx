@@ -28,6 +28,7 @@ const PATHS = {
   percent: "M19 5 5 19M6.5 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM17.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
   paragraph: "M13 4v16M17 4v16M13 4H9.5a4 4 0 0 0 0 8H13",
   card: "M3 6h18v12H3zM3 10h18M7 15h4",
+  pin: "M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
 } as const;
 
 export type IconName = keyof typeof PATHS;
